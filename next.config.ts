@@ -1,20 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL: "https://cmtbdohagcpfajlvmhvk.supabase.co",
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: "TEMPEL_KUNCI_PANJANG_SB_PUBLISHABLE_KAMU_DISINI"
+  }
 };
 
 export default nextConfig;
