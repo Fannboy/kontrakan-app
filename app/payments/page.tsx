@@ -13,7 +13,7 @@ export default function PaymentsPage() {
 
   async function load() {
     setLoading(true)
-    const { data } = await supabase.from('invoices').select('*, tenants(nama, units(nama))').neq('status', 'lunas').order('created_at', { ascending: false })
+    const { data } = await supabase.from('invoices').select('*, tenants(nama, units(nama, lokasi))').neq('status', 'lunas').order('created_at', { ascending: false })
     setInvoices(data || [])
     setLoading(false)
   }
@@ -38,13 +38,13 @@ export default function PaymentsPage() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">Catat Pembayaran</h1>
-        <p className="text-slate-500 mt-1">Input uang masuk dari penyewa.</p>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Catat Pembayaran</h1>
+        <p className="text-slate-500 text-sm md:text-base mt-1">Input uang masuk dari penyewa.</p>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-8">
-        <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
+      <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 mb-6 md:mb-8">
+        <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-end">
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-slate-700 mb-2">Pilih Tagihan</label>
             <select className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" value={invoiceId} onChange={(e) => {
@@ -70,7 +70,7 @@ export default function PaymentsPage() {
             </select>
           </div>
           <div className="md:col-span-2 pt-2">
-            <button type="submit" className="h-11 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl flex items-center gap-2 transition-colors shadow-md w-full md:w-auto justify-center">
+            <button type="submit" className="w-full md:w-auto h-11 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md">
               <CheckCircle2 size={18} /> Simpan Pembayaran
             </button>
           </div>
@@ -78,31 +78,35 @@ export default function PaymentsPage() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <table className="w-full text-left border-collapse">
-          <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
-            <tr>
-              <th className="p-4 font-semibold">Penyewa</th>
-              <th className="p-4 font-semibold">Kontrakan</th>
-              <th className="p-4 font-semibold">Bulan</th>
-              <th className="p-4 font-semibold">Sisa Tagihan</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {loading ? (
-              <tr><td colSpan={4} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
-            ) : invoices.map((inv) => (
-              <tr key={inv.id} className="hover:bg-slate-50/50">
-                <td className="p-4 font-medium text-slate-800 flex items-center gap-3">
-                  <div className="bg-emerald-50 p-2 rounded-lg text-emerald-600"><CreditCard size={18} /></div>
-                  {inv.tenants?.nama}
-                </td>
-                <td className="p-4 text-slate-700">{inv.tenants?.units?.nama}</td>
-                <td className="p-4 text-slate-600">{inv.bulan}</td>
-                <td className="p-4 font-bold text-rose-600">Rp {inv.nominal.toLocaleString('id-ID')}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[600px]">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th className="p-4 font-semibold">Penyewa</th>
+                <th className="p-4 font-semibold">Kontrakan</th>
+                <th className="p-4 font-semibold">Bulan</th>
+                <th className="p-4 font-semibold">Sisa Tagihan</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
+                <tr><td colSpan={4} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
+              ) : invoices.map((inv) => (
+                <tr key={inv.id} className="hover:bg-slate-50/50">
+                  <td className="p-4 font-medium text-slate-800 flex items-center gap-3 whitespace-nowrap">
+                    <div className="bg-emerald-50 p-2 rounded-lg text-emerald-600"><CreditCard size={18} /></div>
+                    {inv.tenants?.nama}
+                  </td>
+                  <td className="p-4 text-slate-700 whitespace-nowrap">
+                    {inv.tenants?.units?.lokasi ? `${inv.tenants.units.lokasi} - ${inv.tenants.units.nama}` : inv.tenants?.units?.nama || '-'}
+                  </td>
+                  <td className="p-4 text-slate-600 whitespace-nowrap">{inv.bulan}</td>
+                  <td className="p-4 font-bold text-rose-600 whitespace-nowrap">Rp {inv.nominal.toLocaleString('id-ID')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

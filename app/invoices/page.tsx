@@ -68,7 +68,7 @@ export default function InvoicesPage() {
 
   const tagihWA = (inv: Invoice) => {
     if (!inv.tenants || !inv.tenants.nama) {
-      alert('Data penyewa untuk tagihan ini sudah tidak ditemukan (mungkin sudah dihapus).')
+      alert('Data penyewa untuk tagihan ini sudah tidak ditemukan.')
       return
     }
 
@@ -106,12 +106,12 @@ Terima kasih banyak atas perhatian dan kerja samanya. Selamat beraktivitas kemba
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">Tagihan Sewa</h1>
-        <p className="text-slate-500 mt-1">Buat tagihan otomatis dan pantau tunggakan.</p>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Tagihan Sewa</h1>
+        <p className="text-slate-500 text-sm md:text-base mt-1">Buat tagihan otomatis dan pantau tunggakan.</p>
       </div>
 
-      <div className="bg-gradient-to-r from-blue-600 to-blue-500 p-6 rounded-2xl shadow-md mb-8 flex flex-col md:flex-row items-end gap-4">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-500 p-5 md:p-6 rounded-2xl shadow-md mb-6 md:mb-8 flex flex-col md:flex-row items-end gap-4">
         <div className="flex-1 w-full">
           <label className="block text-sm font-medium text-blue-100 mb-2">Pilih Bulan</label>
           <input type="month" className="w-full h-11 px-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-white text-slate-800 font-medium" value={bulan} onChange={(e) => setBulan(e.target.value)} />
@@ -122,64 +122,66 @@ Terima kasih banyak atas perhatian dan kerja samanya. Selamat beraktivitas kemba
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <table className="w-full text-left border-collapse">
-          <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
-            <tr>
-              <th className="p-4 font-semibold">Penyewa</th>
-              <th className="p-4 font-semibold">Kontrakan</th>
-              <th className="p-4 font-semibold">Bulan</th>
-              <th className="p-4 font-semibold">Nominal</th>
-              <th className="p-4 font-semibold">Status</th>
-              <th className="p-4 font-semibold text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {loading ? (
-              <tr><td colSpan={6} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
-            ) : invoices.map((inv) => {
-              const status = cekStatus(inv)
-              return (
-                <tr key={inv.id} className="hover:bg-slate-50/50">
-                  <td className="p-4 font-medium text-slate-800 flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${status.text === 'Terlambat' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}`}>
-                      {status.text === 'Terlambat' ? <AlertCircle size={18} /> : <Receipt size={18} />}
-                    </div>
-                    {inv.tenants?.nama || <span className="text-slate-400 italic">Penyewa Dihapus</span>}
-                  </td>
-                  <td className="p-4 text-slate-700">
-                    {inv.tenants?.units?.lokasi ? `${inv.tenants.units.lokasi} - ${inv.tenants.units.nama}` : inv.tenants?.units?.nama || '-'}
-                  </td>
-                  <td className="p-4 text-slate-600">{inv.bulan}</td>
-                  <td className="p-4 font-medium text-slate-800">Rp {inv.nominal.toLocaleString('id-ID')}</td>
-                  <td className="p-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${status.color}`}>
-                      {status.text}
-                    </span>
-                  </td>
-                  <td className="p-4 text-right">
-                    {status.text !== 'Lunas' ? (
-                      inv.tenants?.nama && (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[700px]">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th className="p-4 font-semibold">Penyewa</th>
+                <th className="p-4 font-semibold">Kontrakan</th>
+                <th className="p-4 font-semibold">Bulan</th>
+                <th className="p-4 font-semibold">Nominal</th>
+                <th className="p-4 font-semibold">Status</th>
+                <th className="p-4 font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
+                <tr><td colSpan={6} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
+              ) : invoices.map((inv) => {
+                const status = cekStatus(inv)
+                return (
+                  <tr key={inv.id} className="hover:bg-slate-50/50">
+                    <td className="p-4 font-medium text-slate-800 flex items-center gap-3 whitespace-nowrap">
+                      <div className={`p-2 rounded-lg ${status.text === 'Terlambat' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}`}>
+                        {status.text === 'Terlambat' ? <AlertCircle size={18} /> : <Receipt size={18} />}
+                      </div>
+                      {inv.tenants?.nama || <span className="text-slate-400 italic">Penyewa Dihapus</span>}
+                    </td>
+                    <td className="p-4 text-slate-700 whitespace-nowrap">
+                      {inv.tenants?.units?.lokasi ? `${inv.tenants.units.lokasi} - ${inv.tenants.units.nama}` : inv.tenants?.units?.nama || '-'}
+                    </td>
+                    <td className="p-4 text-slate-600 whitespace-nowrap">{inv.bulan}</td>
+                    <td className="p-4 font-medium text-slate-800 whitespace-nowrap">Rp {inv.nominal.toLocaleString('id-ID')}</td>
+                    <td className="p-4 whitespace-nowrap">
+                      <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${status.color}`}>
+                        {status.text}
+                      </span>
+                    </td>
+                    <td className="p-4 text-right">
+                      {status.text !== 'Lunas' ? (
+                        inv.tenants?.nama && (
+                          <button 
+                            onClick={() => tagihWA(inv)} 
+                            className="px-4 py-2 bg-green-50 text-green-700 hover:bg-green-100 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ml-auto whitespace-nowrap"
+                          >
+                            <MessageCircle size={16} /> Tagih WA
+                          </button>
+                        )
+                      ) : (
                         <button 
-                          onClick={() => tagihWA(inv)} 
-                          className="px-4 py-2 bg-green-50 text-green-700 hover:bg-green-100 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ml-auto"
+                          onClick={() => window.open(`/receipt?id=${inv.id}`, '_blank')} 
+                          className="px-4 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ml-auto whitespace-nowrap"
                         >
-                          <MessageCircle size={16} /> Tagih WA
+                          <Printer size={16} /> Cetak
                         </button>
-                      )
-                    ) : (
-                      <button 
-                        onClick={() => window.open(`/receipt?id=${inv.id}`, '_blank')} 
-                        className="px-4 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ml-auto"
-                      >
-                        <Printer size={16} /> Cetak
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )
