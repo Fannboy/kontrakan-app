@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { Receipt, Sparkles, MessageCircle, AlertCircle, Printer } from 'lucide-react'
+import { Receipt, Sparkles, MessageCircle, AlertCircle, Printer, Plus, X } from 'lucide-react'
 
 type Invoice = {
   id: string; 
@@ -15,27 +15,43 @@ type Invoice = {
 
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([])
+  const [tenants, setTenants] = useState<any[]>([])
   const [bulan, setBulan] = useState('')
   const [loading, setLoading] = useState(true)
 
+  // State untuk Modal Tambah Manual
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [manualTenantId, setManualTenantId] = useState('')
+  const [manualBulan, setManualBulan] = useState('')
+  const [manualNominal, setManualNominal] = useState('')
+
   async function load() {
     setLoading(true)
+    // Ambil data tagihan
     const { data } = await supabase
       .from('invoices')
       .select('*, tenants(nama, no_hp, units(nama, lokasi))')
       .order('created_at', { ascending: false })
     setInvoices(data || [])
+
+    // Ambil data penyewa aktif untuk dropdown di Modal
+    const { data: tData } = await supabase.from('tenants').select('id, nama, units(nama, lokasi)').eq('aktif', true)
+    setTenants(tData || [])
+
     setLoading(false)
   }
 
   useEffect(() => {
     load()
     const d = new Date()
-    setBulan(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+    const currentMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    setBulan(currentMonth)
+    setManualBulan(currentMonth)
   }, [])
 
+  // Fungsi Generate Otomatis
   async function generate() {
-    if (!confirm(`Buat tagihan bulan ${bulan}?`)) return
+    if (!confirm(`Buat tagihan otomatis untuk bulan ${bulan}?`)) return
     const { data: t } = await supabase.from('tenants').select('id, units(harga_sewa)').eq('aktif', true)
     if (!t || t.length === 0) return alert('Tidak ada penyewa aktif.')
 
@@ -48,8 +64,31 @@ export default function InvoicesPage() {
     }))
     
     const { error } = await supabase.from('invoices').insert(newInvs)
-    if (error) alert(error.message.includes('duplicate') ? 'Tagihan bulan ini sudah ada!' : error.message)
-    else { alert('Berhasil!'); load() }
+    if (error) alert(error.message.includes('duplicate') ? 'Sebagian/semua tagihan bulan ini sudah ada!' : error.message)
+    else { alert('Tagihan otomatis berhasil dibuat!'); load() }
+  }
+
+  // Fungsi Tambah Manual
+  async function simpanManual(e: React.FormEvent) {
+    e.preventDefault()
+    if (!manualTenantId || !manualNominal || !manualBulan) return alert('Isi semua form manual!')
+
+    const { error } = await supabase.from('invoices').insert({
+      tenant_id: manualTenantId,
+      bulan: manualBulan,
+      nominal: Number(manualNominal),
+      jatuh_tempo: `${manualBulan}-10`, // Default tgl 10
+      status: 'belum_bayar'
+    })
+
+    if (error) {
+      alert(error.message.includes('duplicate') ? 'Tagihan untuk penyewa & bulan ini sudah ada!' : error.message)
+    } else {
+      alert('Tagihan manual berhasil dibuat!')
+      setIsModalOpen(false)
+      setManualTenantId(''); setManualNominal('');
+      load()
+    }
   }
 
   const cekStatus = (inv: Invoice) => {
@@ -105,22 +144,32 @@ Terima kasih banyak atas perhatian dan kerja samanya. Selamat beraktivitas kemba
   }
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Tagihan Sewa</h1>
-        <p className="text-slate-500 text-sm md:text-base mt-1">Buat tagihan otomatis dan pantau tunggakan.</p>
-      </div>
-
-      <div className="bg-gradient-to-r from-blue-600 to-blue-500 p-5 md:p-6 rounded-2xl shadow-md mb-6 md:mb-8 flex flex-col md:flex-row items-end gap-4">
-        <div className="flex-1 w-full">
-          <label className="block text-sm font-medium text-blue-100 mb-2">Pilih Bulan</label>
-          <input type="month" className="w-full h-11 px-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-white text-slate-800 font-medium" value={bulan} onChange={(e) => setBulan(e.target.value)} />
+    <div className="max-w-5xl mx-auto relative">
+      <div className="mb-6 md:mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Tagihan Sewa</h1>
+          <p className="text-slate-500 text-sm md:text-base mt-1">Buat tagihan otomatis dan pantau tunggakan.</p>
         </div>
-        <button onClick={generate} className="h-11 px-6 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl flex items-center gap-2 transition-colors shadow-lg w-full md:w-auto justify-center">
-          <Sparkles size={18} className="text-yellow-400" /> Buat Tagihan
+        <button 
+          onClick={() => setIsModalOpen(true)}
+          className="w-full md:w-auto h-11 px-6 bg-blue-100 text-blue-700 hover:bg-blue-200 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors"
+        >
+          <Plus size={18} /> Tambah Tagihan Manual
         </button>
       </div>
 
+      {/* Tombol Generate Otomatis */}
+      <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-5 md:p-6 rounded-2xl shadow-md mb-6 md:mb-8 flex flex-col md:flex-row items-end gap-4">
+        <div className="flex-1 w-full">
+          <label className="block text-sm font-medium text-slate-300 mb-2">Buat Tagihan Otomatis (1 Bulan Penuh)</label>
+          <input type="month" className="w-full h-11 px-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-white text-slate-800 font-medium" value={bulan} onChange={(e) => setBulan(e.target.value)} />
+        </div>
+        <button onClick={generate} className="h-11 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl flex items-center gap-2 transition-colors shadow-lg w-full md:w-auto justify-center">
+          <Sparkles size={18} className="text-yellow-300" /> Generate Otomatis
+        </button>
+      </div>
+
+      {/* Tabel */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
@@ -183,6 +232,41 @@ Terima kasih banyak atas perhatian dan kerja samanya. Selamat beraktivitas kemba
           </table>
         </div>
       </div>
+
+      {/* MODAL TAMBAH MANUAL */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
+            <div className="flex justify-between items-center p-5 border-b border-slate-100">
+              <h2 className="font-bold text-lg text-slate-800">Tambah Tagihan Manual</h2>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-red-500"><X size={20} /></button>
+            </div>
+            <form onSubmit={simpanManual} className="p-5 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Pilih Penyewa</label>
+                <select className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" value={manualTenantId} onChange={(e) => setManualTenantId(e.target.value)} required>
+                  <option value="">-- Pilih Penyewa --</option>
+                  {tenants.map(t => (
+                    <option key={t.id} value={t.id}>{t.nama} ({t.units?.nama})</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Bulan Tagihan</label>
+                <input type="month" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" value={manualBulan} onChange={(e) => setManualBulan(e.target.value)} required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Nominal Tagihan (Rp)</label>
+                <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cth: 400000" value={manualNominal} onChange={(e) => setManualNominal(e.target.value)} required />
+                <p className="text-xs text-slate-500 mt-1">Gunakan ini untuk tagihan setengah bulan (pro-rata).</p>
+              </div>
+              <button type="submit" className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl mt-2 shadow-md">
+                Simpan Tagihan
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
