@@ -9,7 +9,6 @@ export default function ExpensesPage() {
   const [loading, setLoading] = useState(true)
   const [today, setToday] = useState('')
 
-  // State Form
   const [kategori, setKategori] = useState('')
   const [nominal, setNominal] = useState('')
   const [catatan, setCatatan] = useState('')
@@ -32,7 +31,6 @@ export default function ExpensesPage() {
     if (!kategori || !nominal) return alert('Isi Kategori dan Nominal!')
 
     if (editId) {
-      // Mode Edit
       const { error } = await supabase.from('expenses').update({ 
         kategori, nominal: Number(nominal), catatan 
       }).eq('id', editId)
@@ -40,7 +38,6 @@ export default function ExpensesPage() {
       if (error) alert(error.message)
       else { resetForm(); load() }
     } else {
-      // Mode Tambah
       const dateDb = new Date().toISOString().split('T')[0]
       const { error } = await supabase.from('expenses').insert({ 
         tanggal: dateDb, kategori, nominal: Number(nominal), catatan 
@@ -69,38 +66,38 @@ export default function ExpensesPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Catat Pengeluaran</h1>
-        <p className="text-slate-500 text-sm md:text-base mt-1">Catat biaya operasional atau perbaikan.</p>
+    <div className="max-w-5xl mx-auto pb-10">
+      <div className="mb-8">
+        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">Catat Pengeluaran</h1>
+        <p className="text-slate-500 font-medium mt-1">Catat biaya operasional atau perbaikan.</p>
       </div>
 
-      <div className={`p-5 md:p-6 rounded-2xl shadow-sm border mb-6 md:mb-8 ${editId ? 'bg-blue-50 border-blue-200' : 'bg-white border-slate-200'}`}>
-        <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-end">
+      <div className={`p-6 rounded-3xl shadow-xl border mb-8 transition-colors duration-300 ${editId ? 'bg-rose-50/80 border-rose-200 shadow-rose-200/50' : 'bg-white/80 backdrop-blur-md border-white shadow-slate-200/50'}`}>
+        <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Tanggal</label>
-            <div className="w-full h-11 flex items-center px-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-600 font-medium">
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Tanggal</label>
+            <div className="w-full h-11 flex items-center px-4 bg-white/60 border border-slate-200 rounded-xl text-slate-600 font-bold shadow-sm">
               <CalendarDays size={18} className="mr-3 text-rose-500" /> {today || '...'}
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Kategori</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500" placeholder="Listrik, Kebersihan, dll" value={kategori} onChange={(e) => setKategori(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Kategori</label>
+            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white/60 transition-all font-medium" placeholder="Listrik, Kebersihan, dll" value={kategori} onChange={(e) => setKategori(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Nominal (Rp)</label>
-            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500" placeholder="150000" value={nominal} onChange={(e) => setNominal(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Nominal (Rp)</label>
+            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white/60 transition-all font-bold text-lg" placeholder="150000" value={nominal} onChange={(e) => setNominal(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Catatan (Opsional)</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500" placeholder="Beli cat tembok" value={catatan} onChange={(e) => setCatatan(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Catatan (Opsional)</label>
+            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white/60 transition-all font-medium" placeholder="Beli cat tembok" value={catatan} onChange={(e) => setCatatan(e.target.value)} />
           </div>
           <div className="md:col-span-2 pt-2 flex gap-2">
-            <button type="submit" className={`flex-1 md:flex-none h-11 px-6 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md ${editId ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}`}>
+            <button type="submit" className={`flex-1 md:flex-none h-11 px-6 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md transform hover:scale-[1.02] active:scale-95 ${editId ? 'bg-gradient-to-r from-emerald-400 to-teal-500 shadow-emerald-200' : 'bg-gradient-to-r from-rose-500 to-pink-500 shadow-pink-200'}`}>
               {editId ? 'Simpan Perubahan' : <><Save size={18} /> Simpan Pengeluaran</>}
             </button>
             {editId && (
-              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-300 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100">
+              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-200 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100 transition-colors">
                 Batal <X size={18} className="ml-1" />
               </button>
             )}
@@ -108,35 +105,35 @@ export default function ExpensesPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[600px]">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
               <tr>
-                <th className="p-4 font-semibold">Tanggal</th>
-                <th className="p-4 font-semibold">Kategori</th>
-                <th className="p-4 font-semibold">Catatan</th>
-                <th className="p-4 font-semibold">Nominal</th>
-                <th className="p-4 font-semibold text-right">Aksi</th>
+                <th className="p-4 font-bold">Tanggal</th>
+                <th className="p-4 font-bold">Kategori</th>
+                <th className="p-4 font-bold">Catatan</th>
+                <th className="p-4 font-bold">Nominal</th>
+                <th className="p-4 font-bold text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
-                <tr><td colSpan={5} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
+                <tr><td colSpan={5} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
               ) : expenses.map((exp) => (
-                <tr key={exp.id} className={`hover:bg-slate-50/50 ${editId === exp.id ? 'bg-blue-50/50' : ''}`}>
-                  <td className="p-4 text-slate-600 whitespace-nowrap">{new Date(exp.tanggal).toLocaleDateString('id-ID')}</td>
-                  <td className="p-4 font-medium text-slate-800 flex items-center gap-3 whitespace-nowrap">
-                    <div className="bg-rose-50 p-2 rounded-lg text-rose-600"><Wallet size={18} /></div>
+                <tr key={exp.id} className={`transition-colors duration-200 hover:bg-rose-50/40 ${editId === exp.id ? 'bg-rose-50/60' : ''}`}>
+                  <td className="p-4 text-slate-600 whitespace-nowrap font-medium">{new Date(exp.tanggal).toLocaleDateString('id-ID')}</td>
+                  <td className="p-4 font-bold text-slate-800 flex items-center gap-3 whitespace-nowrap">
+                    <div className="bg-rose-100 p-2 rounded-xl text-rose-600"><Wallet size={18} /></div>
                     {exp.kategori}
                   </td>
-                  <td className="p-4 text-slate-500 whitespace-nowrap">{exp.catatan || '-'}</td>
-                  <td className="p-4 font-bold text-rose-600 whitespace-nowrap">Rp {exp.nominal.toLocaleString('id-ID')}</td>
+                  <td className="p-4 text-slate-500 whitespace-nowrap font-medium">{exp.catatan || '-'}</td>
+                  <td className="p-4 font-extrabold text-rose-600 whitespace-nowrap">Rp {exp.nominal.toLocaleString('id-ID')}</td>
                   <td className="p-4 text-right flex items-center justify-end gap-1">
-                    <button onClick={() => handleEdit(exp)} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
+                    <button onClick={() => handleEdit(exp)} className="p-2 text-violet-500 hover:bg-violet-50 rounded-xl transition-colors" title="Edit">
                       <Edit size={18} />
                     </button>
-                    <button onClick={() => hapus(exp.id)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Hapus">
+                    <button onClick={() => hapus(exp.id)} className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors" title="Hapus">
                       <Trash2 size={18} />
                     </button>
                   </td>

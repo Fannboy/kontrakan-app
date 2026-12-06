@@ -10,11 +10,10 @@ export default function UnitsPage() {
   const [units, setUnits] = useState<Unit[]>([])
   const [loading, setLoading] = useState(true)
 
-  // State Form
   const [nama, setNama] = useState('')
   const [lokasi, setLokasi] = useState('')
   const [harga, setHarga] = useState('')
-  const [editId, setEditId] = useState<string | null>(null) // Menyimpan ID yang sedang diedit
+  const [editId, setEditId] = useState<string | null>(null)
 
   async function loadUnits() {
     setLoading(true)
@@ -25,13 +24,11 @@ export default function UnitsPage() {
 
   useEffect(() => { loadUnits() }, [])
 
-  // Fungsi Simpan (Tambah / Edit)
   async function simpanUnit(e: React.FormEvent) {
     e.preventDefault()
     if (!nama || !harga) return alert('Isi nama dan harga!')
     
     if (editId) {
-      // Mode Edit
       const { error } = await supabase.from('units').update({ 
         nama, lokasi, harga_sewa: Number(harga) 
       }).eq('id', editId)
@@ -39,7 +36,6 @@ export default function UnitsPage() {
       if (error) alert(error.message)
       else { resetForm(); loadUnits() }
     } else {
-      // Mode Tambah
       const { error } = await supabase.from('units').insert({ 
         nama, lokasi, harga_sewa: Number(harga), status: 'kosong' 
       })
@@ -57,7 +53,7 @@ export default function UnitsPage() {
     setLokasi(unit.lokasi || '')
     setHarga(unit.harga_sewa.toString())
     setEditId(unit.id)
-    window.scrollTo(0, 0) // Scroll ke atas agar form terlihat
+    window.scrollTo(0, 0)
   }
 
   async function hapusUnit(id: string) {
@@ -67,32 +63,32 @@ export default function UnitsPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-800">Data Kontrakan</h1>
-        <p className="text-slate-500 text-sm md:text-base mt-1">Kelola daftar kontrakan beserta lokasinya.</p>
+    <div className="max-w-5xl mx-auto pb-10">
+      <div className="mb-8">
+        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Data Kontrakan</h1>
+        <p className="text-slate-500 font-medium mt-1">Kelola daftar kontrakan beserta lokasinya.</p>
       </div>
 
-      <div className={`p-5 md:p-6 rounded-2xl shadow-sm border mb-6 md:mb-8 ${editId ? 'bg-blue-50 border-blue-200' : 'bg-white border-slate-200'}`}>
+      <div className={`p-6 rounded-3xl shadow-xl border mb-8 transition-colors duration-300 ${editId ? 'bg-violet-50/80 border-violet-200 shadow-violet-200/50' : 'bg-white/80 backdrop-blur-md border-white shadow-slate-200/50'}`}>
         <form onSubmit={simpanUnit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Lokasi / Daerah</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cth: Jl. Merdeka" value={lokasi} onChange={(e) => setLokasi(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Lokasi / Daerah</label>
+            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all" placeholder="Cth: Jl. Merdeka" value={lokasi} onChange={(e) => setLokasi(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">No. Pintu / Nama</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cth: Pintu 01" value={nama} onChange={(e) => setNama(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">No. Pintu / Nama</label>
+            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all" placeholder="Cth: Pintu 01" value={nama} onChange={(e) => setNama(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Harga Sewa (Rp)</label>
-            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="800000" value={harga} onChange={(e) => setHarga(e.target.value)} />
+            <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Harga Sewa (Rp)</label>
+            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all" placeholder="800000" value={harga} onChange={(e) => setHarga(e.target.value)} />
           </div>
           <div className="flex gap-2">
-            <button type="submit" className={`flex-1 h-11 px-6 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md ${editId ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
-              {editId ? 'Simpan Perubahan' : <><Plus size={18} /> Tambah</>}
+            <button type="submit" className={`flex-1 h-11 px-6 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md transform hover:scale-[1.02] active:scale-95 ${editId ? 'bg-gradient-to-r from-emerald-400 to-teal-500 shadow-emerald-200' : 'bg-gradient-to-r from-pink-500 to-violet-500 shadow-pink-200'}`}>
+              {editId ? 'Simpan' : <><Plus size={18} /> Tambah</>}
             </button>
             {editId && (
-              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-300 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100">
+              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-200 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100 transition-colors">
                 <X size={18} />
               </button>
             )}
@@ -100,40 +96,40 @@ export default function UnitsPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
               <tr>
-                <th className="p-4 font-semibold">No</th>
-                <th className="p-4 font-semibold">Lokasi</th>
-                <th className="p-4 font-semibold">Nama / Pintu</th>
-                <th className="p-4 font-semibold">Harga Sewa</th>
-                <th className="p-4 font-semibold">Status</th>
-                <th className="p-4 font-semibold text-right">Aksi</th>
+                <th className="p-4 font-bold">No</th>
+                <th className="p-4 font-bold">Lokasi</th>
+                <th className="p-4 font-bold">Nama / Pintu</th>
+                <th className="p-4 font-bold">Harga Sewa</th>
+                <th className="p-4 font-bold">Status</th>
+                <th className="p-4 font-bold text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
-                <tr><td colSpan={6} className="p-8 text-center text-slate-500">Memuat data...</td></tr>
+                <tr><td colSpan={6} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
               ) : units.map((unit, i) => (
-                <tr key={unit.id} className={`hover:bg-slate-50/50 ${editId === unit.id ? 'bg-blue-50/50' : ''}`}>
-                  <td className="p-4 text-slate-500 whitespace-nowrap">{i + 1}</td>
-                  <td className="p-4 text-slate-700 font-medium flex items-center gap-2 whitespace-nowrap">
-                    <MapPin size={16} className="text-blue-500" /> {unit.lokasi || '-'}
+                <tr key={unit.id} className={`transition-colors duration-200 hover:bg-pink-50/40 ${editId === unit.id ? 'bg-violet-50/60' : ''}`}>
+                  <td className="p-4 text-slate-500 whitespace-nowrap font-medium">{i + 1}</td>
+                  <td className="p-4 text-slate-700 font-bold flex items-center gap-2 whitespace-nowrap">
+                    <MapPin size={16} className="text-pink-500" /> {unit.lokasi || '-'}
                   </td>
-                  <td className="p-4 font-medium text-slate-800 whitespace-nowrap">{unit.nama}</td>
-                  <td className="p-4 text-slate-700 whitespace-nowrap">Rp {unit.harga_sewa.toLocaleString('id-ID')}</td>
+                  <td className="p-4 font-bold text-slate-800 whitespace-nowrap">{unit.nama}</td>
+                  <td className="p-4 text-slate-700 whitespace-nowrap font-medium">Rp {unit.harga_sewa.toLocaleString('id-ID')}</td>
                   <td className="p-4 whitespace-nowrap">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${unit.status === 'terisi' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${unit.status === 'terisi' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
                       {unit.status}
                     </span>
                   </td>
                   <td className="p-4 text-right flex items-center justify-end gap-1">
-                    <button onClick={() => handleEdit(unit)} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
+                    <button onClick={() => handleEdit(unit)} className="p-2 text-violet-500 hover:bg-violet-50 rounded-xl transition-colors" title="Edit">
                       <Edit size={18} />
                     </button>
-                    <button onClick={() => hapusUnit(unit.id)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Hapus">
+                    <button onClick={() => hapusUnit(unit.id)} className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors" title="Hapus">
                       <Trash2 size={18} />
                     </button>
                   </td>

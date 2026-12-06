@@ -2,10 +2,11 @@
 
 @layer base {
   :root {
+    /* Warna Dasar Tema Anime */
     --background: 210 40% 98%; /* Biru langit pastel yang sangat lembut */
     --foreground: 222 47% 11%; /* Warna teks gelap agar mudah dibaca */
     
-    /* Tambahan warna dasar tema anime */
+    /* Variabel Warna Tambahan (Pink & Ungu) */
     --primary: 330 80% 60%; /* Pink */
     --secondary: 260 60% 60%; /* Ungu */
   }
@@ -13,9 +14,8 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    /* Font yang lebih modern dan ramah */
+    /* Font Modern */
     font-family: 'Inter', system-ui, -apple-system, sans-serif; 
-    /* Efek scroll halus */
     scroll-behavior: smooth;
   }
 }
@@ -25,14 +25,14 @@
   display: none;
 }
 .hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
 
-/* Animasi kustom untuk micro-interaction */
+/* Animasi Kustom (Efek Mengapung) */
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-8px); }
   100% { transform: translateY(0px); }
 }
 

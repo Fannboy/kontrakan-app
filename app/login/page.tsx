@@ -33,15 +33,15 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 relative overflow-hidden">
       {/* Dekorasi Background Anime */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-pink-200 rounded-full blur-[100px] opacity-60"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-violet-200 rounded-full blur-[100px] opacity-60"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-pink-200 rounded-full blur-[100px] opacity-60 animate-pulse"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-violet-200 rounded-full blur-[100px] opacity-60 animate-pulse"></div>
 
-      <Card className="w-full max-w-md shadow-2xl shadow-violet-200/50 border-2 border-white/50 backdrop-blur-sm bg-white/90 relative z-10 rounded-3xl">
+      <Card className="w-full max-w-md shadow-2xl shadow-violet-200/50 border-2 border-white/60 backdrop-blur-lg bg-white/80 relative z-10 rounded-3xl">
         <CardHeader className="space-y-2 text-center pb-6 pt-8">
-          {/* Ikon Gembok Gradasi */}
-          <div className="mx-auto bg-gradient-to-tr from-pink-500 to-violet-500 w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-2 shadow-lg shadow-pink-300 relative">
+          {/* Ikon Gembok Gradasi dengan Animasi Mengapung */}
+          <div className="mx-auto animate-float bg-gradient-to-tr from-pink-500 to-violet-500 w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-2 shadow-lg shadow-pink-300 relative">
             <Lock size={28} />
-            <Sparkles size={14} className="absolute -top-1 -right-1 text-yellow-300" />
+            <Sparkles size={16} className="absolute -top-1 -right-1 text-yellow-300" />
           </div>
           <CardTitle className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">
             Selamat Datang
@@ -60,7 +60,7 @@ export default function LoginPage() {
                 <Input 
                   type="email" 
                   placeholder="admin@email.com" 
-                  className="pl-12 h-12 bg-white/50 border-pink-100 focus:border-violet-400 focus:ring-violet-400 rounded-xl transition-all"
+                  className="pl-12 h-12 bg-white/60 border-pink-100 focus:border-violet-400 focus:ring-violet-400 rounded-xl transition-all font-medium"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required 
@@ -75,7 +75,7 @@ export default function LoginPage() {
                 <Input 
                   type="password" 
                   placeholder="••••••••"
-                  className="pl-12 h-12 bg-white/50 border-pink-100 focus:border-violet-400 focus:ring-violet-400 rounded-xl transition-all"
+                  className="pl-12 h-12 bg-white/60 border-pink-100 focus:border-violet-400 focus:ring-violet-400 rounded-xl transition-all font-medium"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required 
@@ -83,7 +83,7 @@ export default function LoginPage() {
               </div>
             </div>
             
-            {error && <p className="text-sm font-medium text-rose-500 bg-rose-50 p-3 rounded-xl border border-rose-100 text-center">{error}</p>}
+            {error && <p className="text-sm font-bold text-rose-500 bg-rose-50 p-3 rounded-xl border border-rose-100 text-center animate-pulse">{error}</p>}
             
             <Button 
               type="submit" 

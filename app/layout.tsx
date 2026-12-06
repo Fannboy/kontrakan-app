@@ -37,7 +37,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50">
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              {/* Ikon diganti gradasi pink-ungu */}
               <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-1.5 rounded-xl text-white shadow-sm shadow-pink-200">
                 <Home size={18} />
               </div>
