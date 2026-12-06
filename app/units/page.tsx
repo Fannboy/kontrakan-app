@@ -76,27 +76,27 @@ export default function UnitsPage() {
         <p className="text-slate-500 font-medium mt-1">Kelola daftar kontrakan beserta lokasinya.</p>
       </div>
 
-      <div className={`p-6 rounded-3xl shadow-xl border mb-8 transition-colors duration-300 animate-drop-in ${editId ? 'bg-violet-50/80 border-violet-200 shadow-violet-200/50' : 'bg-white/80 backdrop-blur-md border-white shadow-slate-200/50'}`}>
+      {/* Form Liquid Glass */}
+      <div className={`p-6 rounded-3xl mb-8 transition-all duration-300 animate-drop-in glass-panel ${editId ? 'ring-2 ring-violet-400/50' : ''}`} style={{ animationDelay: '0.1s' }}>
         <form onSubmit={simpanUnit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Lokasi / Daerah</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all animate-overshoot" placeholder="Cth: Jl. Merdeka" value={lokasi} onChange={(e) => setLokasi(e.target.value)} />
+            <input type="text" className="w-full h-11 px-4 glass-input rounded-xl transition-all" placeholder="Cth: Jl. Merdeka" value={lokasi} onChange={(e) => setLokasi(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">No. Pintu / Nama</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all animate-overshoot" placeholder="Cth: Pintu 01" value={nama} onChange={(e) => setNama(e.target.value)} />
+            <input type="text" className="w-full h-11 px-4 glass-input rounded-xl transition-all" placeholder="Cth: Pintu 01" value={nama} onChange={(e) => setNama(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Harga Sewa (Rp)</label>
-            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all animate-overshoot" placeholder="800000" value={harga} onChange={(e) => setHarga(e.target.value)} />
+            <input type="number" className="w-full h-11 px-4 glass-input rounded-xl transition-all" placeholder="800000" value={harga} onChange={(e) => setHarga(e.target.value)} />
           </div>
           <div className="flex gap-2">
-            {/* Efek Brush Stroke & Squash */}
-            <button type="submit" className={`flex-1 h-11 px-6 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md transform hover-stretch active-squash relative overflow-hidden group ${editId ? 'bg-gradient-to-r from-emerald-400 to-teal-500 shadow-emerald-200' : 'bg-gradient-to-r from-pink-500 to-violet-500 shadow-pink-200'}`}>
+            <button type="submit" className="flex-1 h-11 px-6 glass-button text-violet-700 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover-stretch active-squash">
               {editId ? 'Simpan' : <><Plus size={18} /> Tambah</>}
             </button>
             {editId && (
-              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-200 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100 transition-colors active-squash">
+              <button type="button" onClick={resetForm} className="h-11 px-4 glass-button text-slate-600 rounded-xl flex items-center justify-center active-squash">
                 <X size={18} />
               </button>
             )}
@@ -104,23 +104,25 @@ export default function UnitsPage() {
         </form>
       </div>
 
-      <div className="mb-4 relative animate-drop-in" style={{ animationDelay: '0.1s' }}>
+      {/* Search Liquid Glass */}
+      <div className="mb-4 relative animate-drop-in" style={{ animationDelay: '0.2s' }}>
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <Search className="h-5 w-5 text-slate-400" />
         </div>
         <input
           type="text"
-          className="w-full h-12 pl-12 pr-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white/80 backdrop-blur-md shadow-sm transition-all font-medium"
+          className="w-full h-12 pl-12 pr-4 glass-input rounded-2xl shadow-sm transition-all font-medium"
           placeholder="Cari nama kontrakan atau lokasi..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
 
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden animate-drop-in" style={{ animationDelay: '0.2s' }}>
+      {/* Tabel Liquid Glass */}
+      <div className="glass-panel overflow-hidden animate-drop-in" style={{ animationDelay: '0.3s' }}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
-            <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
+            <thead className="bg-white/40 border-b border-white/50 text-slate-600">
               <tr>
                 <th className="p-4 font-bold">No</th>
                 <th className="p-4 font-bold">Lokasi</th>
@@ -130,7 +132,7 @@ export default function UnitsPage() {
                 <th className="p-4 font-bold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/30">
               {loading ? (
                 <tr><td colSpan={6} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
               ) : filteredUnits.length === 0 ? (
@@ -138,9 +140,8 @@ export default function UnitsPage() {
               ) : filteredUnits.map((unit, i) => (
                 <tr 
                   key={unit.id} 
-                  // Staggered Pop Effect (Tabel muncul berurutan)
-                  className={`transition-colors duration-200 hover:bg-pink-50/40 animate-elastic-pop ${editId === unit.id ? 'bg-violet-50/60' : ''}`}
-                  style={{ animationDelay: `${0.3 + (i * 0.05)}s` }}
+                  className={`transition-colors duration-200 hover:bg-white/30 animate-elastic-pop ${editId === unit.id ? 'bg-violet-100/50' : ''}`}
+                  style={{ animationDelay: `${0.4 + (i * 0.05)}s` }}
                 >
                   <td className="p-4 text-slate-500 whitespace-nowrap font-medium">{i + 1}</td>
                   <td className="p-4 text-slate-700 font-bold flex items-center gap-2 whitespace-nowrap">
@@ -149,15 +150,15 @@ export default function UnitsPage() {
                   <td className="p-4 font-bold text-slate-800 whitespace-nowrap">{unit.nama}</td>
                   <td className="p-4 text-slate-700 whitespace-nowrap font-medium">Rp {unit.harga_sewa.toLocaleString('id-ID')}</td>
                   <td className="p-4 whitespace-nowrap">
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${unit.status === 'terisi' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${unit.status === 'terisi' ? 'bg-emerald-200/50 text-emerald-800' : 'bg-slate-200/50 text-slate-600'}`}>
                       {unit.status}
                     </span>
                   </td>
                   <td className="p-4 text-right flex items-center justify-end gap-1">
-                    <button onClick={() => handleEdit(unit)} className="p-2 text-violet-500 hover:bg-violet-50 rounded-xl transition-colors active-squash" title="Edit">
+                    <button onClick={() => handleEdit(unit)} className="p-2 text-violet-600 glass-button rounded-xl transition-colors active-squash" title="Edit">
                       <Edit size={18} />
                     </button>
-                    <button onClick={() => hapusUnit(unit.id)} className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors active-squash" title="Hapus">
+                    <button onClick={() => hapusUnit(unit.id)} className="p-2 text-rose-600 glass-button rounded-xl transition-colors active-squash" title="Hapus">
                       <Trash2 size={18} />
                     </button>
                   </td>

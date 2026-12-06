@@ -114,17 +114,17 @@ export default function InvoicesPage() {
   }
 
   const cekStatus = (inv: Invoice) => {
-    if (inv.status === 'lunas') return { text: 'Lunas', color: 'bg-emerald-100 text-emerald-700' }
-    if (inv.status === 'sebagian') return { text: 'Sebagian', color: 'bg-amber-100 text-amber-700' }
+    if (inv.status === 'lunas') return { text: 'Lunas', color: 'bg-emerald-200/50 text-emerald-800' }
+    if (inv.status === 'sebagian') return { text: 'Sebagian', color: 'bg-amber-200/50 text-amber-800' }
     
     const today = new Date()
     today.setHours(0,0,0,0)
     const jatuhTempo = new Date(inv.jatuh_tempo)
     
     if (today > jatuhTempo) {
-      return { text: 'Terlambat', color: 'bg-rose-100 text-rose-700 animate-pulse' }
+      return { text: 'Terlambat', color: 'bg-rose-200/50 text-rose-800 animate-pulse' }
     }
-    return { text: 'Belum Bayar', color: 'bg-slate-100 text-slate-700' }
+    return { text: 'Belum Bayar', color: 'bg-slate-200/50 text-slate-700' }
   }
 
   const tagihWA = (inv: Invoice) => {
@@ -145,26 +145,28 @@ export default function InvoicesPage() {
           <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Tagihan Sewa</h1>
           <p className="text-slate-500 font-medium mt-1">Buat tagihan otomatis dan pantau tunggakan.</p>
         </div>
-        <button onClick={bukaModalTambah} className="w-full md:w-auto h-11 px-6 bg-white text-violet-600 border-2 border-violet-100 hover:bg-violet-50 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-sm active-squash hover-stretch">
+        <button onClick={bukaModalTambah} className="w-full md:w-auto h-11 px-6 glass-button text-violet-700 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 active-squash hover-stretch">
           <Plus size={18} /> Tambah Tagihan Manual
         </button>
       </div>
 
-      <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-6 rounded-3xl shadow-xl shadow-slate-300/50 mb-8 flex flex-col md:flex-row items-end gap-4 relative overflow-hidden animate-drop-in" style={{ animationDelay: '0.1s' }}>
+      {/* Kotak Generate Liquid Glass */}
+      <div className="glass-panel p-6 mb-8 flex flex-col md:flex-row items-end gap-4 relative overflow-hidden animate-drop-in" style={{ animationDelay: '0.1s' }}>
         <div className="absolute top-0 right-0 w-64 h-64 bg-violet-500/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="flex-1 w-full relative z-10">
-          <label className="block text-sm font-bold text-slate-300 mb-2">Generate Otomatis (1 Bulan Penuh)</label>
-          <input type="month" className="w-full h-12 px-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-pink-400 text-slate-800 font-bold bg-white/90" value={bulan} onChange={(e) => setBulan(e.target.value)} />
+          <label className="block text-sm font-bold text-slate-700 mb-2">Generate Otomatis (1 Bulan Penuh)</label>
+          <input type="month" className="w-full h-12 px-4 glass-input rounded-xl font-bold text-lg" value={bulan} onChange={(e) => setBulan(e.target.value)} />
         </div>
-        <button onClick={generate} className="h-12 px-8 bg-gradient-to-r from-pink-500 to-violet-500 hover:from-pink-600 hover:to-violet-600 text-white font-bold rounded-xl flex items-center gap-2 transition-all duration-300 shadow-lg shadow-pink-500/30 w-full md:w-auto justify-center relative z-10 transform hover-stretch active-squash">
-          <Sparkles size={18} className="text-yellow-300" /> Generate
+        <button onClick={generate} className="h-12 px-8 glass-button text-violet-700 font-bold rounded-xl flex items-center gap-2 transition-all duration-300 w-full md:w-auto justify-center relative z-10 transform hover-stretch active-squash">
+          <Sparkles size={18} className="text-yellow-500" /> Generate
         </button>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden animate-drop-in" style={{ animationDelay: '0.2s' }}>
+      {/* Tabel Liquid Glass */}
+      <div className="glass-panel overflow-hidden animate-drop-in" style={{ animationDelay: '0.2s' }}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[750px]">
-            <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
+            <thead className="bg-white/40 border-b border-white/50 text-slate-600">
               <tr>
                 <th className="p-4 font-bold">Penyewa</th>
                 <th className="p-4 font-bold">Kontrakan</th>
@@ -174,7 +176,7 @@ export default function InvoicesPage() {
                 <th className="p-4 font-bold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/30">
               {loading ? (
                 <tr><td colSpan={6} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
               ) : invoices.map((inv, i) => {
@@ -182,11 +184,11 @@ export default function InvoicesPage() {
                 return (
                   <tr 
                     key={inv.id} 
-                    className="transition-colors duration-200 hover:bg-pink-50/40 animate-elastic-pop"
+                    className="transition-colors duration-200 hover:bg-white/30 animate-elastic-pop"
                     style={{ animationDelay: `${0.3 + (i * 0.05)}s` }}
                   >
                     <td className="p-4 font-bold text-slate-800 flex items-center gap-3 whitespace-nowrap">
-                      <div className={`p-2 rounded-xl ${status.text === 'Terlambat' ? 'bg-rose-100 text-rose-600' : 'bg-violet-100 text-violet-600'}`}>
+                      <div className={`p-2 rounded-xl ${status.text === 'Terlambat' ? 'bg-rose-200/50 text-rose-700' : 'bg-violet-200/50 text-violet-700'}`}>
                         {status.text === 'Terlambat' ? <AlertCircle size={18} /> : <Receipt size={18} />}
                       </div>
                       {inv.tenants?.nama || '-'}
@@ -202,16 +204,16 @@ export default function InvoicesPage() {
                       </span>
                     </td>
                     <td className="p-4 text-right flex items-center justify-end gap-1.5">
-                      <button onClick={() => bukaModalEdit(inv)} className="p-2 text-violet-500 hover:bg-violet-50 rounded-xl transition-colors active-squash" title="Edit Tagihan">
+                      <button onClick={() => bukaModalEdit(inv)} className="p-2 text-violet-600 glass-button rounded-xl transition-colors active-squash" title="Edit Tagihan">
                         <Edit size={18} />
                       </button>
                       {status.text !== 'Lunas' && (
-                        <button onClick={() => tagihWA(inv)} className="px-4 py-2 bg-gradient-to-r from-emerald-400 to-green-500 text-white rounded-xl text-sm font-bold shadow-md shadow-green-200 transition-all duration-300 transform hover-stretch active-squash flex items-center gap-2 whitespace-nowrap">
+                        <button onClick={() => tagihWA(inv)} className="px-4 py-2 glass-button text-emerald-700 rounded-xl text-sm font-bold transition-all duration-300 transform hover-stretch active-squash flex items-center gap-2 whitespace-nowrap">
                           <MessageCircle size={16} /> Tagih
                         </button>
                       )}
                       {status.text === 'Lunas' && (
-                        <button onClick={() => window.open(`/receipt?id=${inv.id}`, '_blank')} className="px-4 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl text-sm font-bold transition-all duration-300 transform hover-stretch active-squash flex items-center gap-2 whitespace-nowrap">
+                        <button onClick={() => window.open(`/receipt?id=${inv.id}`, '_blank')} className="px-4 py-2 glass-button text-slate-700 rounded-xl text-sm font-bold transition-all duration-300 transform hover-stretch active-squash flex items-center gap-2 whitespace-nowrap">
                           <Printer size={16} /> Cetak
                         </button>
                       )}
@@ -224,20 +226,19 @@ export default function InvoicesPage() {
         </div>
       </div>
 
-      {/* MODAL TAMBAH / EDIT MANUAL DENGAN EFEK OVERSHOOT */}
+      {/* MODAL TAMBAH / EDIT LIQUID GLASS */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          {/* Efek Drop-In Impact saat modal muncul */}
-          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-white overflow-hidden animate-drop-in">
-            <div className="flex justify-between items-center p-6 border-b border-slate-100 bg-slate-50/50">
+        <div className="fixed inset-0 bg-slate-900/20 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-panel w-full max-w-md overflow-hidden animate-drop-in">
+            <div className="flex justify-between items-center p-6 border-b border-white/40">
               <h2 className="font-extrabold text-xl text-slate-800">{editId ? 'Edit Tagihan' : 'Tambah Tagihan'}</h2>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-rose-500 bg-white p-2 rounded-full shadow-sm active-squash"><X size={20} /></button>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-500 glass-button p-2 rounded-full active-squash"><X size={20} /></button>
             </div>
             <form onSubmit={simpanManual} className="p-6 space-y-5">
               {!editId && (
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Pilih Penyewa</label>
-                  <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all font-medium animate-overshoot" value={manualTenantId} onChange={(e) => setManualTenantId(e.target.value)} required>
+                  <select className="w-full h-11 px-4 glass-input rounded-xl font-medium" value={manualTenantId} onChange={(e) => setManualTenantId(e.target.value)} required>
                     <option value="">-- Pilih Penyewa --</option>
                     {tenants.map(t => (
                       <option key={t.id} value={t.id}>{t.nama} ({t.units?.nama})</option>
@@ -247,23 +248,23 @@ export default function InvoicesPage() {
               )}
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Bulan Tagihan</label>
-                <input type="month" disabled={!!editId} className={`w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all font-medium animate-overshoot ${editId ? 'bg-slate-100 text-slate-500' : 'bg-white/60'}`} value={manualBulan} onChange={(e) => setManualBulan(e.target.value)} required />
+                <input type="month" disabled={!!editId} className={`w-full h-11 px-4 rounded-xl glass-input font-medium ${editId ? 'opacity-50' : ''}`} value={manualBulan} onChange={(e) => setManualBulan(e.target.value)} required />
               </div>
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Nominal Tagihan (Rp)</label>
-                <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all font-bold text-lg animate-overshoot" value={manualNominal} onChange={(e) => setManualNominal(e.target.value)} required />
+                <input type="number" className="w-full h-11 px-4 glass-input rounded-xl font-bold text-lg" value={manualNominal} onChange={(e) => setManualNominal(e.target.value)} required />
               </div>
               {editId && (
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Status Tagihan</label>
-                  <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all font-medium animate-overshoot" value={manualStatus} onChange={(e) => setManualStatus(e.target.value)}>
+                  <select className="w-full h-11 px-4 glass-input rounded-xl font-medium" value={manualStatus} onChange={(e) => setManualStatus(e.target.value)}>
                     <option value="belum_bayar">Belum Bayar</option>
                     <option value="sebagian">Sebagian</option>
                     <option value="lunas">Lunas</option>
                   </select>
                 </div>
               )}
-              <button type="submit" className={`w-full h-12 text-white font-bold rounded-xl mt-2 shadow-lg transition-all duration-300 transform hover-stretch active-squash ${editId ? 'bg-gradient-to-r from-emerald-400 to-teal-500 shadow-emerald-200' : 'bg-gradient-to-r from-pink-500 to-violet-500 shadow-pink-200'}`}>
+              <button type="submit" className="w-full h-12 glass-button text-violet-700 font-bold rounded-xl mt-2 transition-all duration-300 transform hover-stretch active-squash">
                 {editId ? 'Simpan Perubahan' : 'Simpan Tagihan'}
               </button>
             </form>

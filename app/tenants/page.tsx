@@ -18,7 +18,6 @@ export default function TenantsPage() {
   const [editId, setEditId] = useState<string | null>(null)
   const [oldUnitId, setOldUnitId] = useState<string>('')
   
-  // State untuk animasi error
   const [shake, setShake] = useState(false)
 
   async function loadData() {
@@ -37,7 +36,6 @@ export default function TenantsPage() {
   async function simpan(e: React.FormEvent) {
     e.preventDefault()
     if (!nama || !unitId || !tglMulai) {
-      // Memicu screen shake jika form belum lengkap
       setShake(true)
       setTimeout(() => setShake(false), 400)
       return alert('Isi form wajib!')
@@ -97,33 +95,34 @@ export default function TenantsPage() {
         <p className="text-slate-500 font-medium mt-1">Daftar orang yang menyewa kontrakan Anda.</p>
       </div>
 
-      <div className={`p-6 rounded-3xl shadow-xl border mb-8 transition-colors duration-300 animate-drop-in ${editId ? 'bg-violet-50/80 border-violet-200 shadow-violet-200/50' : 'bg-white/80 backdrop-blur-md border-white shadow-slate-200/50'}`} style={{ animationDelay: '0.1s' }}>
+      {/* Form Liquid Glass */}
+      <div className={`p-6 rounded-3xl mb-8 transition-all duration-300 animate-drop-in glass-panel ${editId ? 'ring-2 ring-violet-400/50' : ''}`} style={{ animationDelay: '0.1s' }}>
         <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Nama Penyewa</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all animate-overshoot" placeholder="Budi Santoso" value={nama} onChange={(e) => setNama(e.target.value)} />
+            <input type="text" className="w-full h-11 px-4 glass-input rounded-xl transition-all" placeholder="Budi Santoso" value={nama} onChange={(e) => setNama(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">No. HP</label>
-            <input type="text" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all animate-overshoot" placeholder="0812345..." value={noHp} onChange={(e) => setNoHp(e.target.value)} />
+            <input type="text" className="w-full h-11 px-4 glass-input rounded-xl transition-all" placeholder="0812345..." value={noHp} onChange={(e) => setNoHp(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Pilih Kontrakan</label>
-            <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all font-medium animate-overshoot" value={unitId} onChange={(e) => setUnitId(e.target.value)}>
+            <select className="w-full h-11 px-4 glass-input rounded-xl transition-all font-medium" value={unitId} onChange={(e) => setUnitId(e.target.value)}>
               <option value="">-- Pilih Kontrakan --</option>
               {units.map(u => <option key={u.id} value={u.id}>{u.lokasi ? `${u.lokasi} - ${u.nama}` : u.nama}</option>)}
             </select>
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Tanggal Masuk</label>
-            <input type="date" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-white/60 transition-all font-medium animate-overshoot" value={tglMulai} onChange={(e) => setTglMulai(e.target.value)} />
+            <input type="date" className="w-full h-11 px-4 glass-input rounded-xl transition-all font-medium" value={tglMulai} onChange={(e) => setTglMulai(e.target.value)} />
           </div>
           <div className="md:col-span-2 pt-2 flex gap-2">
-            <button type="submit" className={`flex-1 md:flex-none h-11 px-6 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md transform hover-stretch active-squash ${editId ? 'bg-gradient-to-r from-emerald-400 to-teal-500 shadow-emerald-200' : 'bg-gradient-to-r from-pink-500 to-violet-500 shadow-pink-200'}`}>
+            <button type="submit" className="flex-1 md:flex-none h-11 px-6 glass-button text-violet-700 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover-stretch active-squash">
               {editId ? 'Simpan Perubahan' : <><Save size={18} /> Simpan Penyewa</>}
             </button>
             {editId && (
-              <button type="button" onClick={resetForm} className="h-11 px-4 bg-white border border-slate-200 text-slate-600 rounded-xl flex items-center justify-center hover:bg-slate-100 transition-colors active-squash">
+              <button type="button" onClick={resetForm} className="h-11 px-4 glass-button text-slate-600 rounded-xl flex items-center justify-center active-squash">
                 Batal <X size={18} className="ml-1" />
               </button>
             )}
@@ -131,23 +130,25 @@ export default function TenantsPage() {
         </form>
       </div>
 
+      {/* Search Liquid Glass */}
       <div className="mb-4 relative animate-drop-in" style={{ animationDelay: '0.2s' }}>
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <Search className="h-5 w-5 text-slate-400" />
         </div>
         <input
           type="text"
-          className="w-full h-12 pl-12 pr-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white/80 backdrop-blur-md shadow-sm transition-all font-medium"
+          className="w-full h-12 pl-12 pr-4 glass-input rounded-2xl shadow-sm transition-all font-medium"
           placeholder="Cari nama penyewa atau nomor HP..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
 
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden animate-drop-in" style={{ animationDelay: '0.3s' }}>
+      {/* Tabel Liquid Glass */}
+      <div className="glass-panel overflow-hidden animate-drop-in" style={{ animationDelay: '0.3s' }}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
-            <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
+            <thead className="bg-white/40 border-b border-white/50 text-slate-600">
               <tr>
                 <th className="p-4 font-bold">Nama Penyewa</th>
                 <th className="p-4 font-bold">Kontak</th>
@@ -156,7 +157,7 @@ export default function TenantsPage() {
                 <th className="p-4 font-bold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/30">
               {loading ? (
                 <tr><td colSpan={5} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
               ) : filteredTenants.length === 0 ? (
@@ -164,25 +165,25 @@ export default function TenantsPage() {
               ) : filteredTenants.map((t, i) => (
                 <tr 
                   key={t.id} 
-                  className={`transition-colors duration-200 hover:bg-pink-50/40 animate-elastic-pop ${editId === t.id ? 'bg-violet-50/60' : ''}`}
+                  className={`transition-colors duration-200 hover:bg-white/30 animate-elastic-pop ${editId === t.id ? 'bg-violet-100/50' : ''}`}
                   style={{ animationDelay: `${0.4 + (i * 0.05)}s` }}
                 >
                   <td className="p-4 font-bold text-slate-800 flex items-center gap-3 whitespace-nowrap">
-                    <div className="bg-gradient-to-br from-pink-100 to-violet-100 p-2 rounded-xl text-violet-600 shadow-sm"><User size={18} /></div>
+                    <div className="bg-gradient-to-br from-pink-200/50 to-violet-200/50 p-2 rounded-xl text-violet-600 shadow-sm"><User size={18} /></div>
                     {t.nama}
                   </td>
                   <td className="p-4 text-slate-600 whitespace-nowrap font-medium">{t.no_hp || '-'}</td>
                   <td className="p-4 whitespace-nowrap">
-                    <span className="bg-white px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 border border-slate-100 shadow-sm">
+                    <span className="bg-white/60 px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 border border-white/80 shadow-sm">
                       {t.units?.lokasi ? `${t.units.lokasi} - ${t.units.nama}` : t.units?.nama}
                     </span>
                   </td>
                   <td className="p-4 text-slate-600 whitespace-nowrap font-medium">{new Date(t.tgl_mulai).toLocaleDateString('id-ID')}</td>
                   <td className="p-4 text-right flex items-center justify-end gap-1">
-                    <button onClick={() => handleEdit(t)} className="p-2 text-violet-500 hover:bg-violet-50 rounded-xl transition-colors active-squash" title="Edit">
+                    <button onClick={() => handleEdit(t)} className="p-2 text-violet-600 glass-button rounded-xl transition-colors active-squash" title="Edit">
                       <Edit size={18} />
                     </button>
-                    <button onClick={() => hapus(t.id, t.unit_id)} className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors active-squash" title="Hapus">
+                    <button onClick={() => hapus(t.id, t.unit_id)} className="p-2 text-rose-600 glass-button rounded-xl transition-colors active-squash" title="Hapus">
                       <Trash2 size={18} />
                     </button>
                   </td>

@@ -16,15 +16,9 @@ function LiveCounter({ end, duration = 1500 }: { end: number, duration?: number 
       if (!startTime) startTime = timestamp;
       const progress = timestamp - startTime;
       const percentage = Math.min(progress / duration, 1);
-      
-      // Efek Elastic (melambat di akhir)
       const easeOutQuart = 1 - Math.pow(1 - percentage, 4);
-      
       setCount(Math.floor(end * easeOutQuart));
-
-      if (percentage < 1) {
-        requestAnimationFrame(animate);
-      }
+      if (percentage < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
   }, [end, duration]);
@@ -96,51 +90,51 @@ export default function DashboardPage() {
         <p className="text-slate-500 font-medium mt-1">Pantau arus kas dan status kontrakan kamu hari ini.</p>
       </div>
 
-      {/* Kartu Keuangan dengan Efek Staggered Pop (Muncul Bergantian) */}
+      {/* Kartu Keuangan Liquid Glass */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {/* Pemasukan */}
-        <div className="bg-gradient-to-br from-emerald-400 to-teal-500 p-6 rounded-3xl shadow-lg shadow-emerald-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+        <div className="glass-panel p-6 relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-300/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
-              <p className="text-sm font-medium text-emerald-50 mb-2">Pemasukan Bulan Ini</p>
-              <p className="text-3xl font-extrabold">
+              <p className="text-sm font-bold text-slate-500 mb-2">Pemasukan Bulan Ini</p>
+              <p className="text-3xl font-extrabold text-emerald-600">
                 Rp {loading ? '0' : <LiveCounter end={pemasukan} />}
               </p>
             </div>
-            <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+            <div className="glass-button p-3 rounded-2xl text-emerald-500">
               <TrendingUp size={24} />
             </div>
           </div>
         </div>
 
         {/* Pengeluaran */}
-        <div className="bg-gradient-to-br from-rose-400 to-pink-500 p-6 rounded-3xl shadow-lg shadow-pink-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.1s' }}>
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+        <div className="glass-panel p-6 relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.1s' }}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-rose-300/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
-              <p className="text-sm font-medium text-pink-50 mb-2">Pengeluaran Bulan Ini</p>
-              <p className="text-3xl font-extrabold">
+              <p className="text-sm font-bold text-slate-500 mb-2">Pengeluaran Bulan Ini</p>
+              <p className="text-3xl font-extrabold text-rose-600">
                 Rp {loading ? '0' : <LiveCounter end={pengeluaran} />}
               </p>
             </div>
-            <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+            <div className="glass-button p-3 rounded-2xl text-rose-500">
               <TrendingDown size={24} />
             </div>
           </div>
         </div>
 
         {/* Tunggakan */}
-        <div className="bg-gradient-to-br from-amber-400 to-orange-500 p-6 rounded-3xl shadow-lg shadow-amber-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.2s' }}>
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+        <div className="glass-panel p-6 relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.2s' }}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-300/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
-              <p className="text-sm font-medium text-amber-50 mb-2">Total Tunggakan</p>
-              <p className="text-3xl font-extrabold">
+              <p className="text-sm font-bold text-slate-500 mb-2">Total Tunggakan</p>
+              <p className="text-3xl font-extrabold text-amber-500">
                 Rp {loading ? '0' : <LiveCounter end={tunggakan} />}
               </p>
             </div>
-            <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+            <div className="glass-button p-3 rounded-2xl text-amber-500">
               <AlertCircle size={24} />
             </div>
           </div>
@@ -148,20 +142,20 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Grafik */}
+        {/* Grafik Liquid Glass */}
         <div className="lg:col-span-2">
-          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-xl shadow-slate-200/50 h-full animate-drop-in" style={{ animationDelay: '0.3s' }}>
+          <div className="glass-panel p-6 h-full animate-drop-in" style={{ animationDelay: '0.3s' }}>
             <h2 className="text-lg font-bold text-slate-800 mb-6">Arus Kas 6 Bulan Terakhir</h2>
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.4)" />
                   <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} dy={10} />
                   <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} tickFormatter={(value) => `Rp${value / 1000}rb`} />
                   <Tooltip 
-                    cursor={{ fill: '#fdf2f8' }}
+                    cursor={{ fill: 'rgba(255,255,255,0.4)' }}
                     formatter={(value: any) => `Rp ${value.toLocaleString('id-ID')}`}
-                    contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                    contentStyle={{ borderRadius: '16px', border: '1px solid rgba(255,255,255,0.8)', background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(10px)', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                   />
                   <Bar dataKey="Pemasukan" fill="#ec4899" radius={[6, 6, 0, 0]} maxBarSize={40} />
                   <Bar dataKey="Pengeluaran" fill="#8b5cf6" radius={[6, 6, 0, 0]} maxBarSize={40} />
@@ -171,18 +165,19 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Sidebar Kanan */}
+        {/* Sidebar Kanan Liquid Glass */}
         <div className="space-y-6">
-          <div className="bg-gradient-to-br from-violet-600 to-indigo-700 p-6 rounded-3xl shadow-xl shadow-violet-300/50 text-white relative overflow-hidden animate-elastic-pop" style={{ animationDelay: '0.4s' }}>
-            <Home size={100} className="absolute -bottom-6 -right-6 text-white/10" />
-            <p className="text-sm font-medium text-violet-200 mb-1">Status Kontrakan</p>
+          <div className="glass-panel p-6 relative overflow-hidden animate-elastic-pop" style={{ animationDelay: '0.4s' }}>
+            <div className="absolute top-0 right-0 w-40 h-40 bg-violet-400/20 rounded-full blur-3xl -mr-10 -mt-10"></div>
+            <Home size={100} className="absolute -bottom-6 -right-6 text-violet-500/10" />
+            <p className="text-sm font-bold text-slate-500 mb-1">Status Kontrakan</p>
             <div className="flex items-end gap-2 mt-2">
-              <p className="text-5xl font-extrabold">{loading ? '0' : <LiveCounter end={unitTerisi} />}</p>
-              <p className="text-lg text-violet-200 mb-1">/ {totalUnit} Terisi</p>
+              <p className="text-5xl font-extrabold text-violet-700">{loading ? '0' : <LiveCounter end={unitTerisi} />}</p>
+              <p className="text-lg text-slate-500 mb-1">/ {totalUnit} Terisi</p>
             </div>
           </div>
 
-          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-lg shadow-slate-200/50 animate-drop-in" style={{ animationDelay: '0.5s' }}>
+          <div className="glass-panel p-6 animate-drop-in" style={{ animationDelay: '0.5s' }}>
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-bold text-slate-800">Tunggakan</h2>
               <Link href="/invoices" className="text-sm text-pink-600 hover:text-pink-700 font-bold flex items-center gap-1">
@@ -195,9 +190,9 @@ export default function DashboardPage() {
                 <div className="text-center py-6 text-slate-400 font-medium">Semua tagihan lunas! 🎉</div>
               ) : (
                 tunggakanList.slice(0, 3).map((inv, i) => (
-                  <div key={i} className="flex justify-between items-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm animate-elastic-pop" style={{ animationDelay: `${0.6 + (i * 0.1)}s` }}>
+                  <div key={i} className="flex justify-between items-center p-3 glass-button rounded-2xl animate-elastic-pop" style={{ animationDelay: `${0.6 + (i * 0.1)}s` }}>
                     <div className="flex items-center gap-3">
-                      <div className="bg-pink-100 p-2 rounded-xl text-pink-600"><UserX size={16} /></div>
+                      <div className="bg-pink-100/50 p-2 rounded-xl text-pink-600"><UserX size={16} /></div>
                       <div>
                         <p className="font-bold text-slate-800 text-sm">{inv.tenants?.nama}</p>
                         <p className="text-xs text-slate-500">{inv.tenants?.units?.nama} ({inv.bulan})</p>

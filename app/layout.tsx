@@ -23,7 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { name: 'Tagihan', path: '/invoices', icon: <Receipt size={20} /> },
     { name: 'Pembayaran', path: '/payments', icon: <CreditCard size={20} /> },
     { name: 'Pengeluaran', path: '/expenses', icon: <Wallet size={20} /> },
-    { name: 'Laporan', path: '/reports', icon: <FileText size={20} /> }, // <-- Menu Laporan Ditambahkan
+    { name: 'Laporan', path: '/reports', icon: <FileText size={20} /> },
   ]
 
   if (pathname === '/login' || pathname === '/receipt') {
@@ -32,18 +32,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <html lang="en">
-      <body className="flex flex-col md:flex-row min-h-screen bg-slate-50 text-slate-800">
+      <body className="flex flex-col md:flex-row min-h-screen bg-mesh text-slate-800">
         
-        {/* HEADER KHUSUS HP (Tema Anime) */}
-        <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50 print:hidden">
+        {/* HEADER KHUSUS HP (Liquid Glass) */}
+        <div className="md:hidden glass-panel !rounded-none !border-t-0 !border-l-0 !border-r-0 sticky top-0 z-50 print:hidden">
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-1.5 rounded-xl text-white shadow-sm shadow-pink-200">
+              <div className="glass-button p-2 rounded-xl text-pink-500">
                 <Home size={18} />
               </div>
-              <h1 className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Kontrakan.ku</h1>
+              <h1 className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Kontrakan.ku</h1>
             </div>
-            <button onClick={handleLogout} className="text-pink-500 bg-pink-50 p-2 rounded-xl hover:bg-pink-100 transition-colors">
+            <button onClick={handleLogout} className="glass-button text-pink-500 p-2 rounded-xl active-squash">
               <LogOut size={18} />
             </button>
           </div>
@@ -53,10 +53,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <Link
                 key={menu.path}
                 href={menu.path}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-300 transform active:scale-95 ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 transform active-squash ${
                   pathname === menu.path
-                    ? 'bg-gradient-to-r from-pink-100 to-violet-100 text-violet-700 shadow-sm'
-                    : 'text-slate-500 hover:bg-white'
+                    ? 'glass-button text-violet-700 shadow-sm'
+                    : 'text-slate-500 hover:bg-white/40'
                 }`}
               >
                 {menu.icon}
@@ -66,10 +66,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* SIDEBAR LAPTOP (Tema Anime) */}
-        <aside className="w-64 bg-white/80 backdrop-blur-md border-r border-pink-100 hidden md:flex flex-col h-screen sticky top-0 shadow-sm print:hidden">
-          <div className="p-6 border-b border-pink-50 flex items-center gap-3">
-            <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-2.5 rounded-2xl text-white shadow-lg shadow-pink-200">
+        {/* SIDEBAR LAPTOP (Liquid Glass) */}
+        <aside className="w-64 glass-panel !rounded-none !border-t-0 !border-l-0 !border-b-0 hidden md:flex flex-col h-screen sticky top-0 print:hidden z-40">
+          <div className="p-6 border-b border-white/40 flex items-center gap-3">
+            <div className="glass-button p-2.5 rounded-2xl text-pink-500">
               <Home size={22} />
             </div>
             <h1 className="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 tracking-tight">Kontrakan.ku</h1>
@@ -81,10 +81,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <Link
                 key={menu.path}
                 href={menu.path}
-                className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-[1.03] active:scale-95 ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-300 transform hover-stretch active-squash ${
                   pathname === menu.path
-                    ? 'bg-gradient-to-r from-pink-100 to-violet-100 text-violet-700 shadow-md shadow-pink-200'
-                    : 'text-slate-500 hover:bg-white hover:shadow-sm'
+                    ? 'glass-button text-violet-700 shadow-md'
+                    : 'text-slate-500 hover:bg-white/40'
                 }`}
               >
                 {menu.icon}
@@ -93,10 +93,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <div className="p-4 border-t border-pink-50">
+          <div className="p-4 border-t border-white/40">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-3 w-full px-4 py-3 text-sm text-pink-600 hover:bg-pink-50 rounded-2xl font-bold transition-all duration-300 active:scale-95"
+              className="flex items-center gap-3 w-full px-4 py-3 text-sm text-pink-600 glass-button rounded-2xl font-bold transition-all duration-300 active-squash"
             >
               <LogOut size={20} />
               Keluar Aplikasi
