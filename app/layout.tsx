@@ -4,7 +4,7 @@ import './globals.css'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
-import { LayoutDashboard, Home, Users, Receipt, CreditCard, Wallet, LogOut } from 'lucide-react'
+import { LayoutDashboard, Home, Users, Receipt, CreditCard, Wallet, LogOut, FileText } from 'lucide-react'
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -23,6 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { name: 'Tagihan', path: '/invoices', icon: <Receipt size={20} /> },
     { name: 'Pembayaran', path: '/payments', icon: <CreditCard size={20} /> },
     { name: 'Pengeluaran', path: '/expenses', icon: <Wallet size={20} /> },
+    { name: 'Laporan', path: '/reports', icon: <FileText size={20} /> }, // <-- Menu Laporan Ditambahkan
   ]
 
   if (pathname === '/login' || pathname === '/receipt') {
@@ -34,7 +35,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <body className="flex flex-col md:flex-row min-h-screen bg-slate-50 text-slate-800">
         
         {/* HEADER KHUSUS HP (Tema Anime) */}
-        <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50">
+        <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50 print:hidden">
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-1.5 rounded-xl text-white shadow-sm shadow-pink-200">
@@ -66,7 +67,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* SIDEBAR LAPTOP (Tema Anime) */}
-        <aside className="w-64 bg-white/80 backdrop-blur-md border-r border-pink-100 hidden md:flex flex-col h-screen sticky top-0 shadow-sm">
+        <aside className="w-64 bg-white/80 backdrop-blur-md border-r border-pink-100 hidden md:flex flex-col h-screen sticky top-0 shadow-sm print:hidden">
           <div className="p-6 border-b border-pink-50 flex items-center gap-3">
             <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-2.5 rounded-2xl text-white shadow-lg shadow-pink-200">
               <Home size={22} />
