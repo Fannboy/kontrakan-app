@@ -247,7 +247,10 @@ Terima kasih banyak atas perhatian dan kerja samanya. Selamat beraktivitas kemba
                 <select className="w-full h-11 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" value={manualTenantId} onChange={(e) => setManualTenantId(e.target.value)} required>
                   <option value="">-- Pilih Penyewa --</option>
                   {tenants.map(t => (
-                    <option key={t.id} value={t.id}>{t.nama} ({t.units?.nama})</option>
+                    // Perbaikan di baris ini: menampilkan Lokasi - Nama
+                    <option key={t.id} value={t.id}>
+                      {t.nama} - {t.units?.lokasi ? `${t.units.lokasi} - ${t.units.nama}` : t.units?.nama}
+                    </option>
                   ))}
                 </select>
               </div>
