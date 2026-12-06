@@ -1,0 +1,17 @@
+{
+  "name": "Kontrakan Bu Aliyah Sari",
+  "short_name": "Kontrakan",
+  "description": "Aplikasi Manajemen Kontrakan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

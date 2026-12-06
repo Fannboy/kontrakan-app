@@ -6,6 +6,16 @@ import { usePathname, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { LayoutDashboard, Home, Users, Receipt, CreditCard, Wallet, LogOut, FileText } from 'lucide-react'
 
+// Metadata untuk Judul & Logo
+export const metadata = {
+  title: "Kontrakan Bu Aliyah Sari", // <-- GANTI NAMA KONTRAKAN DI SINI
+  description: "Sistem Manajemen Kontrakan",
+  icons: {
+    icon: "/icon.png",
+  },
+  manifest: "/manifest.json",
+};
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -38,10 +48,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="md:hidden glass-panel !rounded-none !border-t-0 !border-l-0 !border-r-0 sticky top-0 z-50 print:hidden">
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="glass-button p-2 rounded-xl text-pink-500">
-                <Home size={18} />
+              {/* Logo di HP */}
+              <div className="glass-button p-1.5 rounded-xl text-pink-500 overflow-hidden">
+                <img src="/icon.png" alt="Logo" className="w-6 h-6 object-contain" />
               </div>
-              <h1 className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Kontrakan.ku</h1>
+              
+              {/* NAMA APLIKASI DI HP */}
+              <h1 className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Kontrakan Pak Irfan</h1>
             </div>
             <button onClick={handleLogout} className="glass-button text-pink-500 p-2 rounded-xl active-squash">
               <LogOut size={18} />
@@ -69,10 +82,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {/* SIDEBAR LAPTOP (Liquid Glass) */}
         <aside className="w-64 glass-panel !rounded-none !border-t-0 !border-l-0 !border-b-0 hidden md:flex flex-col h-screen sticky top-0 print:hidden z-40">
           <div className="p-6 border-b border-white/40 flex items-center gap-3">
-            <div className="glass-button p-2.5 rounded-2xl text-pink-500">
-              <Home size={22} />
+            {/* Logo di Laptop */}
+            <div className="glass-button p-2.5 rounded-2xl text-pink-500 overflow-hidden">
+              <img src="/icon.png" alt="Logo" className="w-6 h-6 object-contain" />
             </div>
-            <h1 className="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 tracking-tight">Kontrakan.ku</h1>
+            
+            {/* NAMA APLIKASI DI LAPTOP */}
+            <h1 className="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 tracking-tight">Kontrakan Pak Irfan</h1>
           </div>
           
           <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
