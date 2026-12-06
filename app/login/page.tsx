@@ -83,20 +83,29 @@ export default function LoginPage() {
               </div>
             </div>
             
-            {error && <p className="text-sm font-bold text-rose-500 bg-rose-50 p-3 rounded-xl border border-rose-100 text-center animate-pulse">{error}</p>}
+            {/* Efek Shake (Getar) jika Error */}
+            {error && (
+              <p className="text-sm font-bold text-rose-500 bg-rose-50 p-3 rounded-xl border border-rose-100 text-center animate-shake">
+                {error}
+              </p>
+            )}
             
+            {/* Tombol dengan Efek Squash & Stretch dan Slash Impact */}
             <Button 
               type="submit" 
-              className="w-full h-12 text-base font-bold shadow-lg shadow-violet-300 transition-all duration-300 transform hover:scale-[1.02] hover:shadow-xl hover:from-pink-600 hover:to-violet-600 active:scale-95 bg-gradient-to-r from-pink-500 to-violet-500 text-white rounded-xl mt-2" 
+              className="w-full h-12 text-base font-bold shadow-lg shadow-violet-300 transition-all duration-300 bg-gradient-to-r from-pink-500 to-violet-500 text-white rounded-xl mt-2 hover-stretch active-squash relative overflow-hidden group" 
               disabled={loading}
             >
+              {/* Efek Slash (Kilat Putih) saat Loading */}
+              {loading && <span className="absolute inset-0 animate-slash"></span>}
+              
               {loading ? (
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2 relative z-10">
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                   Memproses...
                 </span>
               ) : (
-                'Masuk ke Dashboard'
+                <span className="relative z-10">Masuk ke Dashboard</span>
               )}
             </Button>
           </form>
