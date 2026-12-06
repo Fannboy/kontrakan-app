@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { Trash2, Plus, MapPin, Edit, X } from 'lucide-react'
+import { Trash2, Plus, MapPin, Edit, X, Search } from 'lucide-react'
 
 type Unit = { id: string; nama: string; lokasi: string; harga_sewa: number; status: string }
 
 export default function UnitsPage() {
   const [units, setUnits] = useState<Unit[]>([])
   const [loading, setLoading] = useState(true)
+
+  // State Pencarian
+  const [searchTerm, setSearchTerm] = useState('')
 
   const [nama, setNama] = useState('')
   const [lokasi, setLokasi] = useState('')
@@ -62,6 +65,12 @@ export default function UnitsPage() {
     loadUnits()
   }
 
+  // LOGIKA PENCARIAN
+  const filteredUnits = units.filter(u => 
+    u.nama.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    (u.lokasi && u.lokasi.toLowerCase().includes(searchTerm.toLowerCase()))
+  )
+
   return (
     <div className="max-w-5xl mx-auto pb-10">
       <div className="mb-8">
@@ -96,6 +105,20 @@ export default function UnitsPage() {
         </form>
       </div>
 
+      {/* FITUR PENCARIAN */}
+      <div className="mb-4 relative">
+        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <Search className="h-5 w-5 text-slate-400" />
+        </div>
+        <input
+          type="text"
+          className="w-full h-12 pl-12 pr-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white/80 backdrop-blur-md shadow-sm transition-all font-medium"
+          placeholder="Cari nama kontrakan atau lokasi..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
       <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
@@ -112,7 +135,9 @@ export default function UnitsPage() {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr><td colSpan={6} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
-              ) : units.map((unit, i) => (
+              ) : filteredUnits.length === 0 ? (
+                <tr><td colSpan={6} className="p-8 text-center text-slate-500 font-medium">Kontrakan tidak ditemukan.</td></tr>
+              ) : filteredUnits.map((unit, i) => (
                 <tr key={unit.id} className={`transition-colors duration-200 hover:bg-pink-50/40 ${editId === unit.id ? 'bg-violet-50/60' : ''}`}>
                   <td className="p-4 text-slate-500 whitespace-nowrap font-medium">{i + 1}</td>
                   <td className="p-4 text-slate-700 font-bold flex items-center gap-2 whitespace-nowrap">

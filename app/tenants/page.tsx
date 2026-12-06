@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { User, Trash2, Save, Edit, X } from 'lucide-react'
+import { User, Trash2, Save, Edit, X, Search } from 'lucide-react'
 
 export default function TenantsPage() {
   const [tenants, setTenants] = useState<any[]>([])
   const [units, setUnits] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+
+  // State Pencarian
+  const [searchTerm, setSearchTerm] = useState('')
 
   const [nama, setNama] = useState('')
   const [noHp, setNoHp] = useState('')
@@ -75,6 +78,12 @@ export default function TenantsPage() {
     loadData()
   }
 
+  // LOGIKA PENCARIAN
+  const filteredTenants = tenants.filter(t => 
+    t.nama.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    (t.no_hp && t.no_hp.includes(searchTerm))
+  )
+
   return (
     <div className="max-w-5xl mx-auto pb-10">
       <div className="mb-8">
@@ -116,6 +125,20 @@ export default function TenantsPage() {
         </form>
       </div>
 
+      {/* FITUR PENCARIAN */}
+      <div className="mb-4 relative">
+        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <Search className="h-5 w-5 text-slate-400" />
+        </div>
+        <input
+          type="text"
+          className="w-full h-12 pl-12 pr-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white/80 backdrop-blur-md shadow-sm transition-all font-medium"
+          placeholder="Cari nama penyewa atau nomor HP..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
       <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
@@ -131,7 +154,9 @@ export default function TenantsPage() {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr><td colSpan={5} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
-              ) : tenants.map((t) => (
+              ) : filteredTenants.length === 0 ? (
+                <tr><td colSpan={5} className="p-8 text-center text-slate-500 font-medium">Penyewa tidak ditemukan.</td></tr>
+              ) : filteredTenants.map((t) => (
                 <tr key={t.id} className={`transition-colors duration-200 hover:bg-pink-50/40 ${editId === t.id ? 'bg-violet-50/60' : ''}`}>
                   <td className="p-4 font-bold text-slate-800 flex items-center gap-3 whitespace-nowrap">
                     <div className="bg-gradient-to-br from-pink-100 to-violet-100 p-2 rounded-xl text-violet-600 shadow-sm"><User size={18} /></div>
