@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { CreditCard, CheckCircle2 } from 'lucide-react'
+import { CreditCard, CheckCircle2, Star } from 'lucide-react'
 
 export default function PaymentsPage() {
   const [invoices, setInvoices] = useState<any[]>([])
@@ -10,6 +10,9 @@ export default function PaymentsPage() {
   const [invoiceId, setInvoiceId] = useState('')
   const [nominal, setNominal] = useState('')
   const [metode, setMetode] = useState('tunai')
+  
+  // State untuk animasi
+  const [shake, setShake] = useState(false)
 
   async function load() {
     setLoading(true)
@@ -22,7 +25,14 @@ export default function PaymentsPage() {
 
   async function simpan(e: React.FormEvent) {
     e.preventDefault()
-    if (!invoiceId || !nominal) return alert('Isi form!')
+    
+    // Efek getar jika tidak diisi
+    if (!invoiceId || !nominal) {
+      setShake(true)
+      setTimeout(() => setShake(false), 400)
+      return alert('Isi form terlebih dahulu!')
+    }
+
     const inv = invoices.find(i => i.id === invoiceId)
     if (!inv) return
 
@@ -37,17 +47,19 @@ export default function PaymentsPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto pb-10">
+    // Container utama dengan efek Screen Shake
+    <div className={`max-w-5xl mx-auto pb-10 transition-all ${shake ? 'animate-screen-shake' : ''}`}>
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Catat Pembayaran</h1>
+        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 animate-drop-in">Catat Pembayaran</h1>
         <p className="text-slate-500 font-medium mt-1">Input uang masuk dari penyewa.</p>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-white mb-8">
+      {/* Form dengan efek Drop-in dan Brush Stroke */}
+      <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-white mb-8 animate-drop-in" style={{ animationDelay: '0.1s' }}>
         <form onSubmit={simpan} className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
           <div className="md:col-span-2">
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Pilih Tagihan</label>
-            <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-medium" value={invoiceId} onChange={(e) => {
+            <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-medium animate-overshoot" value={invoiceId} onChange={(e) => {
               setInvoiceId(e.target.value)
               const inv = invoices.find(i => i.id === e.target.value)
               if (inv) setNominal(inv.nominal.toString())
@@ -60,24 +72,27 @@ export default function PaymentsPage() {
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Nominal Bayar (Rp)</label>
-            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-bold text-lg" value={nominal} onChange={(e) => setNominal(e.target.value)} />
+            <input type="number" className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-bold text-lg animate-overshoot" value={nominal} onChange={(e) => setNominal(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-bold text-slate-700 mb-2 ml-1">Metode</label>
-            <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-medium" value={metode} onChange={(e) => setMetode(e.target.value)}>
+            <select className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white/60 transition-all font-medium animate-overshoot" value={metode} onChange={(e) => setMetode(e.target.value)}>
               <option value="tunai">Tunai</option>
               <option value="transfer">Transfer</option>
             </select>
           </div>
           <div className="md:col-span-2 pt-2">
-            <button type="submit" className="w-full md:w-auto h-11 px-8 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-emerald-200 transform hover:scale-[1.02] active:scale-95">
-              <CheckCircle2 size={18} /> Simpan Pembayaran
+            {/* Tombol dengan Squash & Stretch, Slash Impact, dan Sparkle */}
+            <button type="submit" className="w-full md:w-auto h-11 px-8 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-emerald-200 transform hover-stretch active-squash relative overflow-hidden group">
+              <CheckCircle2 size={18} className="relative z-10" /> 
+              <span className="relative z-10">Simpan Pembayaran</span>
+              <Star size={14} className="absolute top-1 right-2 text-yellow-300 animate-sparkle z-10" />
             </button>
           </div>
         </form>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-slate-200/50 border border-white overflow-hidden animate-drop-in" style={{ animationDelay: '0.2s' }}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[600px]">
             <thead className="bg-slate-50/50 border-b border-slate-100 text-slate-500">
@@ -91,8 +106,12 @@ export default function PaymentsPage() {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr><td colSpan={4} className="p-8 text-center text-slate-500 font-medium">Memuat data...</td></tr>
-              ) : invoices.map((inv) => (
-                <tr key={inv.id} className="transition-colors duration-200 hover:bg-emerald-50/40">
+              ) : invoices.map((inv, i) => (
+                <tr 
+                  key={inv.id} 
+                  className="transition-colors duration-200 hover:bg-emerald-50/40 animate-elastic-pop"
+                  style={{ animationDelay: `${0.3 + (i * 0.05)}s` }}
+                >
                   <td className="p-4 font-bold text-slate-800 flex items-center gap-3 whitespace-nowrap">
                     <div className="bg-emerald-100 p-2 rounded-xl text-emerald-600"><CreditCard size={18} /></div>
                     {inv.tenants?.nama}

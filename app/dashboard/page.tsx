@@ -2,9 +2,35 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { TrendingUp, TrendingDown, AlertCircle, Home, ArrowRight, UserX, DoorOpen, MapPin } from 'lucide-react'
+import { TrendingUp, TrendingDown, AlertCircle, Home, ArrowRight, UserX } from 'lucide-react'
 import Link from 'next/link'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
+
+// Komponen Live Counter (Angka berjalan)
+function LiveCounter({ end, duration = 1500 }: { end: number, duration?: number }) {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    let startTime: number | null = null;
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+      
+      // Efek Elastic (melambat di akhir)
+      const easeOutQuart = 1 - Math.pow(1 - percentage, 4);
+      
+      setCount(Math.floor(end * easeOutQuart));
+
+      if (percentage < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+    requestAnimationFrame(animate);
+  }, [end, duration]);
+
+  return <>{count.toLocaleString('id-ID')}</>;
+}
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
@@ -14,7 +40,6 @@ export default function DashboardPage() {
   const [totalUnit, setTotalUnit] = useState(0)
   const [unitTerisi, setUnitTerisi] = useState(0)
   const [tunggakanList, setTunggakanList] = useState<any[]>([])
-  const [kosongList, setKosongList] = useState<any[]>([])
   const [chartData, setChartData] = useState<any[]>([])
 
   async function loadDashboardData() {
@@ -39,7 +64,6 @@ export default function DashboardPage() {
     const { data: units } = await supabase.from('units').select('*').order('lokasi', { ascending: true })
     setTotalUnit(units?.length || 0)
     setUnitTerisi(units?.filter(u => u.status === 'terisi').length || 0)
-    setKosongList(units?.filter(u => u.status === 'kosong') || [])
 
     const months = []
     for (let i = 5; i >= 0; i--) {
@@ -68,20 +92,20 @@ export default function DashboardPage() {
   return (
     <div className="max-w-6xl mx-auto pb-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Ringkasan</h1>
+        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 animate-drop-in">Ringkasan</h1>
         <p className="text-slate-500 font-medium mt-1">Pantau arus kas dan status kontrakan kamu hari ini.</p>
       </div>
 
-      {/* Kartu Keuangan */}
+      {/* Kartu Keuangan dengan Efek Staggered Pop (Muncul Bergantian) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {/* Pemasukan */}
-        <div className="bg-gradient-to-br from-emerald-400 to-teal-500 p-6 rounded-3xl shadow-lg shadow-emerald-200/50 text-white relative overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        <div className="bg-gradient-to-br from-emerald-400 to-teal-500 p-6 rounded-3xl shadow-lg shadow-emerald-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
               <p className="text-sm font-medium text-emerald-50 mb-2">Pemasukan Bulan Ini</p>
               <p className="text-3xl font-extrabold">
-                {loading ? '...' : `Rp ${pemasukan.toLocaleString('id-ID')}`}
+                Rp {loading ? '0' : <LiveCounter end={pemasukan} />}
               </p>
             </div>
             <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
@@ -91,13 +115,13 @@ export default function DashboardPage() {
         </div>
 
         {/* Pengeluaran */}
-        <div className="bg-gradient-to-br from-rose-400 to-pink-500 p-6 rounded-3xl shadow-lg shadow-pink-200/50 text-white relative overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        <div className="bg-gradient-to-br from-rose-400 to-pink-500 p-6 rounded-3xl shadow-lg shadow-pink-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.1s' }}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
               <p className="text-sm font-medium text-pink-50 mb-2">Pengeluaran Bulan Ini</p>
               <p className="text-3xl font-extrabold">
-                {loading ? '...' : `Rp ${pengeluaran.toLocaleString('id-ID')}`}
+                Rp {loading ? '0' : <LiveCounter end={pengeluaran} />}
               </p>
             </div>
             <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
@@ -107,13 +131,13 @@ export default function DashboardPage() {
         </div>
 
         {/* Tunggakan */}
-        <div className="bg-gradient-to-br from-amber-400 to-orange-500 p-6 rounded-3xl shadow-lg shadow-amber-200/50 text-white relative overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        <div className="bg-gradient-to-br from-amber-400 to-orange-500 p-6 rounded-3xl shadow-lg shadow-amber-200/50 text-white relative overflow-hidden transform hover:scale-[1.03] transition-transform duration-300 animate-elastic-pop" style={{ animationDelay: '0.2s' }}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
           <div className="flex justify-between items-start relative z-10">
             <div>
               <p className="text-sm font-medium text-amber-50 mb-2">Total Tunggakan</p>
               <p className="text-3xl font-extrabold">
-                {loading ? '...' : `Rp ${tunggakan.toLocaleString('id-ID')}`}
+                Rp {loading ? '0' : <LiveCounter end={tunggakan} />}
               </p>
             </div>
             <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
@@ -126,7 +150,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Grafik */}
         <div className="lg:col-span-2">
-          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-xl shadow-slate-200/50 h-full">
+          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-xl shadow-slate-200/50 h-full animate-drop-in" style={{ animationDelay: '0.3s' }}>
             <h2 className="text-lg font-bold text-slate-800 mb-6">Arus Kas 6 Bulan Terakhir</h2>
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -149,16 +173,16 @@ export default function DashboardPage() {
 
         {/* Sidebar Kanan */}
         <div className="space-y-6">
-          <div className="bg-gradient-to-br from-violet-600 to-indigo-700 p-6 rounded-3xl shadow-xl shadow-violet-300/50 text-white relative overflow-hidden">
+          <div className="bg-gradient-to-br from-violet-600 to-indigo-700 p-6 rounded-3xl shadow-xl shadow-violet-300/50 text-white relative overflow-hidden animate-elastic-pop" style={{ animationDelay: '0.4s' }}>
             <Home size={100} className="absolute -bottom-6 -right-6 text-white/10" />
             <p className="text-sm font-medium text-violet-200 mb-1">Status Kontrakan</p>
             <div className="flex items-end gap-2 mt-2">
-              <p className="text-5xl font-extrabold">{loading ? '...' : unitTerisi}</p>
+              <p className="text-5xl font-extrabold">{loading ? '0' : <LiveCounter end={unitTerisi} />}</p>
               <p className="text-lg text-violet-200 mb-1">/ {totalUnit} Terisi</p>
             </div>
           </div>
 
-          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-lg shadow-slate-200/50">
+          <div className="bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white shadow-lg shadow-slate-200/50 animate-drop-in" style={{ animationDelay: '0.5s' }}>
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-bold text-slate-800">Tunggakan</h2>
               <Link href="/invoices" className="text-sm text-pink-600 hover:text-pink-700 font-bold flex items-center gap-1">
@@ -171,7 +195,7 @@ export default function DashboardPage() {
                 <div className="text-center py-6 text-slate-400 font-medium">Semua tagihan lunas! 🎉</div>
               ) : (
                 tunggakanList.slice(0, 3).map((inv, i) => (
-                  <div key={i} className="flex justify-between items-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                  <div key={i} className="flex justify-between items-center p-3 bg-white rounded-2xl border border-slate-100 shadow-sm animate-elastic-pop" style={{ animationDelay: `${0.6 + (i * 0.1)}s` }}>
                     <div className="flex items-center gap-3">
                       <div className="bg-pink-100 p-2 rounded-xl text-pink-600"><UserX size={16} /></div>
                       <div>
