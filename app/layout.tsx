@@ -25,88 +25,90 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { name: 'Pengeluaran', path: '/expenses', icon: <Wallet size={20} /> },
   ]
 
-  // Jika di halaman login atau receipt, jangan tampilkan sidebar/header
   if (pathname === '/login' || pathname === '/receipt') {
-    return <>{children}</>
+    return <html lang="en"><body>{children}</body></html>
   }
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50 text-slate-800">
-      
-      {/* HEADER KHUSUS HP */}
-      <div className="md:hidden bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="p-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="bg-blue-600 p-1.5 rounded-lg text-white">
-              <Home size={18} />
+    <html lang="en">
+      <body className="flex flex-col md:flex-row min-h-screen bg-slate-50 text-slate-800">
+        
+        {/* HEADER KHUSUS HP (Tema Anime) */}
+        <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50">
+          <div className="p-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {/* Ikon diganti gradasi pink-ungu */}
+              <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-1.5 rounded-xl text-white shadow-sm shadow-pink-200">
+                <Home size={18} />
+              </div>
+              <h1 className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">Kontrakan.ku</h1>
             </div>
-            <h1 className="text-lg font-bold">Kontrakan<span className="text-blue-600">.ku</span></h1>
+            <button onClick={handleLogout} className="text-pink-500 bg-pink-50 p-2 rounded-xl hover:bg-pink-100 transition-colors">
+              <LogOut size={18} />
+            </button>
           </div>
-          <button onClick={handleLogout} className="text-red-500 bg-red-50 p-2 rounded-lg">
-            <LogOut size={18} />
-          </button>
-        </div>
-        
-        <div className="flex overflow-x-auto px-2 pb-2 gap-1 hide-scrollbar">
-          {menus.map((menu) => (
-            <Link
-              key={menu.path}
-              href={menu.path}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                pathname === menu.path
-                  ? 'bg-blue-100 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              {menu.icon}
-              {menu.name}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* SIDEBAR LAPTOP */}
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col h-screen sticky top-0 shadow-sm">
-        <div className="p-6 border-b border-slate-100 flex items-center gap-3">
-          <div className="bg-blue-600 p-2 rounded-lg text-white">
-            <Home size={20} />
+          
+          <div className="flex overflow-x-auto px-2 pb-2 gap-2 hide-scrollbar">
+            {menus.map((menu) => (
+              <Link
+                key={menu.path}
+                href={menu.path}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-300 transform active:scale-95 ${
+                  pathname === menu.path
+                    ? 'bg-gradient-to-r from-pink-100 to-violet-100 text-violet-700 shadow-sm'
+                    : 'text-slate-500 hover:bg-white'
+                }`}
+              >
+                {menu.icon}
+                {menu.name}
+              </Link>
+            ))}
           </div>
-          <h1 className="text-xl font-bold text-slate-800">Kontrakan<span className="text-blue-600">.ku</span></h1>
         </div>
-        
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-          <p className="text-xs font-semibold text-slate-400 mb-2 px-3 uppercase tracking-wider">Menu Utama</p>
-          {menus.map((menu) => (
-            <Link
-              key={menu.path}
-              href={menu.path}
-              className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                pathname === menu.path
-                  ? 'bg-blue-50 text-blue-700 shadow-sm'
-                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
-              }`}
+
+        {/* SIDEBAR LAPTOP (Tema Anime) */}
+        <aside className="w-64 bg-white/80 backdrop-blur-md border-r border-pink-100 hidden md:flex flex-col h-screen sticky top-0 shadow-sm">
+          <div className="p-6 border-b border-pink-50 flex items-center gap-3">
+            <div className="bg-gradient-to-tr from-pink-500 to-violet-500 p-2.5 rounded-2xl text-white shadow-lg shadow-pink-200">
+              <Home size={22} />
+            </div>
+            <h1 className="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600 tracking-tight">Kontrakan.ku</h1>
+          </div>
+          
+          <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+            <p className="text-xs font-bold text-pink-400 mb-3 px-4 uppercase tracking-widest">Menu Utama</p>
+            {menus.map((menu) => (
+              <Link
+                key={menu.path}
+                href={menu.path}
+                className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-[1.03] active:scale-95 ${
+                  pathname === menu.path
+                    ? 'bg-gradient-to-r from-pink-100 to-violet-100 text-violet-700 shadow-md shadow-pink-200'
+                    : 'text-slate-500 hover:bg-white hover:shadow-sm'
+                }`}
+              >
+                {menu.icon}
+                {menu.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="p-4 border-t border-pink-50">
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-3 w-full px-4 py-3 text-sm text-pink-600 hover:bg-pink-50 rounded-2xl font-bold transition-all duration-300 active:scale-95"
             >
-              {menu.icon}
-              {menu.name}
-            </Link>
-          ))}
-        </nav>
+              <LogOut size={20} />
+              Keluar Aplikasi
+            </button>
+          </div>
+        </aside>
 
-        <div className="p-4 border-t border-slate-100">
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-3 py-3 text-sm text-red-600 hover:bg-red-50 rounded-xl font-medium transition-colors"
-          >
-            <LogOut size={20} />
-            Keluar Aplikasi
-          </button>
-        </div>
-      </aside>
-
-      {/* KONTEN UTAMA */}
-      <main className="flex-1 p-4 md:p-10 max-w-full overflow-x-hidden">
-        {children}
-      </main>
-    </div>
+        {/* KONTEN UTAMA */}
+        <main className="flex-1 p-4 md:p-10 max-w-full overflow-x-hidden">
+          {children}
+        </main>
+      </body>
+    </html>
   )
 }
